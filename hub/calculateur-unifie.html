@@ -214,10 +214,23 @@ table.res td:first-child{text-align:left;font-weight:600;white-space:normal}
 //     (3 cellules) : trois valeurs isolees cassant la regularite d'une courbe
 //     ajustee (432.2 pour 423.2, deux chiffres echanges).
 //
-//  Consequence a garder en tete : sur ces cellules, cette table n'est plus un
-//  temoin independant des modules. Seul l'article publie peut encore les
-//  confirmer. Les tables MB_O et MB_B (Muller-Brochut) n'ont pas ete touchees,
-//  leurs divergences avec le module restent ouvertes.
+//  2026-12-01 — controle contre les articles (PDF, pdftotext -layout) :
+//
+//   . MB_O : 27 paires (thymus, rate, reins, surrenales) venaient d'une copie
+//     non corrigee ; remises sur le tableau 4 de Muller-Brochut 2018. Les 72
+//     paires organes x termes concordent avec l'article (et avec le module).
+//   . MAR_M / MAR_S 12-13 SA : 84/84 cellules conformes au tableau 2 de
+//     Maroun & Graem 2005 (cases vides = null).
+//   . GC_M : 60/60 conformes au tableau 4 de Guihard-Costa 2002, masse 15/15
+//     au tableau 2.
+//   . GC_O : organes simples conformes au tableau 2. Poumons, reins et
+//     surrenales sont publies cote par cote (gauche, droite) ; ici la moyenne
+//     est G+D et l'ecart-type ETg+ETd, ce qui suppose les deux cotes
+//     parfaitement correles : borne haute, derivee, que l'article ne donne pas.
+//     L'ancienne valeur (moyenne des deux ET) etait l'ET d'un seul organe
+//     applique a la somme des deux, et doublait a peu pres les ecarts en DS.
+//
+//  Non controles contre l'article : MB_B, et MAR_M / MAR_S hors 12-13 SA.
 //
 
 // --- Guihard-Costa 2002 (macro) ---
