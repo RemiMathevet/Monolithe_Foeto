@@ -179,7 +179,9 @@ def creer_app(racine: Path, depot: Path = None, hotes=None):
     # cours de session, et les relire à chaque z serait du gaspillage.
     refs = biometrie.References(racine)
     app = Flask(__name__, static_folder=None)
-    app.config["MAX_CONTENT_LENGTH"] = 64 * 1024 * 1024   # un module avec ses clichés
+    # Aucune limite d'envoi : serveur local mono-poste, et un module avec ses
+    # clichés en pleine résolution dépasse vite les 100 Mo (113 Mo vu le 02/12).
+    app.config["MAX_CONTENT_LENGTH"] = None
     app.json.sort_keys = False
     app.config["RACINE"] = racine
 
