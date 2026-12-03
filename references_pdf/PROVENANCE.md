@@ -27,6 +27,7 @@ piègent chacun à leur façon :
 |---|---|---|---|
 | `maroun.json` | Maroun & Graem, *Pediatr Dev Pathol* 2005 | 2 et 3 | organes 12-43 SA par grade de macération |
 | `muller_brochut.json` | Muller-Brochut et al., *Pediatr Dev Pathol* 2018 | 4 | 14 colonnes, 12-20 SA |
+| `muller_brochut_biometrie.json` | idem | 3 | 13 mesures, 12-20 SA, avec n ; ET `null` quand n = 1 (BPD 12 SA, cervelet 20 SA). Relevé au rendu texte en s'appuyant sur le glyphe « ± », qui sépare sans ambiguïté moyenne et ET ; la même méthode redonne le tableau 4 à l'identique de `muller_brochut.json` (0 écart sur 122 moyennes). |
 | `guihard_costa_organes.json` | Guihard-Costa et al., *Pediatr Dev Pathol* 2002 | 2 | organes par intervalle de 2 SA |
 | `guihard_costa_paires.json` | idem | 2 | organes pairs, gauche et droite séparés, avec percentiles |
 | `guihard_costa_biometrie.json` | idem | 2 et 4 | masse, VT, VC, PC, pied, avec percentiles |

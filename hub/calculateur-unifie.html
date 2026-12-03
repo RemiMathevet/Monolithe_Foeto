@@ -82,7 +82,7 @@ table.res td:first-child{text-align:left;font-weight:600;white-space:normal}
   <div class="grp">
     <label>Date examen</label>
     <input type="date" id="dateExam" onchange="calcGA()"/>
-    <span class="link-btn" onclick="document.getElementById('dateExam').valueAsDate=new Date();calcGA()">Aujourd'hui</span>
+    <span class="link-btn" onclick="document.getElementById('dateExam').value=new Date().toLocaleDateString('sv');calcGA()">Aujourd'hui</span>
   </div>
   <div class="grp" id="gaCalcBox" style="display:none">
     <label>Terme calcule</label>
@@ -159,22 +159,22 @@ table.res td:first-child{text-align:left;font-weight:600;white-space:normal}
     <div class="stempfle-grid">
       <div class="formula">
         <h3>Formule 1 (16.2 + ...)</h3>
-        <label>Epiphyse femorale distale (DFE)</label><select id="s1_dfe" onchange="calcStempfle()"><option value="0">Absent</option><option value="4.3">Present</option></select>
-        <label>Talus (TAL)</label><select id="s1_tal" onchange="calcStempfle()"><option value="0">Absent</option><option value="1.5">Rond/ovale</option><option value="3">Concave</option></select>
-        <label>Canine inferieure (ICA)</label><select id="s1_ica" onchange="calcStempfle()"><option value="0">Lisse</option><option value="1.5">Alveole</option><option value="3">Cuspide</option><option value="4.5">Couronne</option></select>
-        <label>2e molaire inferieure (ISM)</label><select id="s1_ism" onchange="calcStempfle()"><option value="0">Lisse</option><option value="1.7">Alveole</option><option value="3.4">Cuspide</option><option value="5.1">Couronne</option></select>
-        <label>Branche pubienne superieure (SPR)</label><select id="s1_spr" onchange="calcStempfle()"><option value="0">Absent</option><option value="1.2">Rond/ovale</option><option value="2.4">Haltere</option></select>
-        <label>Metaphyse tibiale inferieure (ITM)</label><select id="s1_itm" onchange="calcStempfle()"><option value="0">Cupping</option><option value="1.8">Plat</option><option value="3.6">Convexe</option></select>
+        <label>Epiphyse femorale distale (DFE)</label><select id="s1_dfe" onchange="recompute()"><option value="0">Absent</option><option value="4.3">Present</option></select>
+        <label>Talus (TAL)</label><select id="s1_tal" onchange="recompute()"><option value="0">Absent</option><option value="1.5">Rond/ovale</option><option value="3">Concave</option></select>
+        <label>Canine inferieure (ICA)</label><select id="s1_ica" onchange="recompute()"><option value="0">Lisse</option><option value="1.5">Alveole</option><option value="3">Cuspide</option><option value="4.5">Couronne</option></select>
+        <label>2e molaire inferieure (ISM)</label><select id="s1_ism" onchange="recompute()"><option value="0">Lisse</option><option value="1.7">Alveole</option><option value="3.4">Cuspide</option><option value="5.1">Couronne</option></select>
+        <label>Branche pubienne superieure (SPR)</label><select id="s1_spr" onchange="recompute()"><option value="0">Absent</option><option value="1.2">Rond/ovale</option><option value="2.4">Haltere</option></select>
+        <label>Metaphyse tibiale inferieure (ITM)</label><select id="s1_itm" onchange="recompute()"><option value="0">Cupping</option><option value="1.8">Plat</option><option value="3.6">Convexe</option></select>
         <div class="score" id="score1">F1 = 16.20 GW</div>
       </div>
       <div class="formula">
         <h3>Formule 2 (14.6 + ...)</h3>
-        <label>Epiphyse femorale distale (DFE)</label><select id="s2_dfe" onchange="calcStempfle()"><option value="0">Absent</option><option value="5">Present</option></select>
-        <label>Talus (TAL)</label><select id="s2_tal" onchange="calcStempfle()"><option value="0">Absent</option><option value="2.1">Rond/ovale</option><option value="4.1">Concave</option></select>
-        <label>Sternum (STE)</label><select id="s2_ste" onchange="calcStempfle()"><option value="0">Absent</option><option value="2.1">Present</option></select>
-        <label>Branche ischiatique (ISR)</label><select id="s2_isr" onchange="calcStempfle()"><option value="0">Absent</option><option value="1.5">Rond/ovale</option><option value="3">Concavite ant.</option><option value="4.5">Haltere</option></select>
-        <label>Metaphyse radiale inferieure (IRM)</label><select id="s2_irm" onchange="calcStempfle()"><option value="0">Cupping</option><option value="2.2">Plat</option><option value="4.4">Convexe</option></select>
-        <label>Metaphyse tibiale inferieure (ITM)</label><select id="s2_itm" onchange="calcStempfle()"><option value="0">Cupping</option><option value="1.6">Plat</option><option value="3.2">Convexe</option></select>
+        <label>Epiphyse femorale distale (DFE)</label><select id="s2_dfe" onchange="recompute()"><option value="0">Absent</option><option value="5">Present</option></select>
+        <label>Talus (TAL)</label><select id="s2_tal" onchange="recompute()"><option value="0">Absent</option><option value="2.1">Rond/ovale</option><option value="4.1">Concave</option></select>
+        <label>Sternum (STE)</label><select id="s2_ste" onchange="recompute()"><option value="0">Absent</option><option value="2.1">Present</option></select>
+        <label>Branche ischiatique (ISR)</label><select id="s2_isr" onchange="recompute()"><option value="0">Absent</option><option value="1.5">Rond/ovale</option><option value="3">Concavite ant.</option><option value="4.5">Haltere</option></select>
+        <label>Metaphyse radiale inferieure (IRM)</label><select id="s2_irm" onchange="recompute()"><option value="0">Cupping</option><option value="2.2">Plat</option><option value="4.4">Convexe</option></select>
+        <label>Metaphyse tibiale inferieure (ITM)</label><select id="s2_itm" onchange="recompute()"><option value="0">Cupping</option><option value="1.6">Plat</option><option value="3.2">Convexe</option></select>
         <div class="score" id="score2">F2 = 14.60 GW</div>
       </div>
     </div>
@@ -230,7 +230,23 @@ table.res td:first-child{text-align:left;font-weight:600;white-space:normal}
 //     L'ancienne valeur (moyenne des deux ET) etait l'ET d'un seul organe
 //     applique a la somme des deux, et doublait a peu pres les ecarts en DS.
 //
-//  Non controles contre l'article : MB_B, et MAR_M / MAR_S hors 12-13 SA.
+//  2026-12-03 — second controle, toutes colonnes :
+//
+//   . MB_O : le controle du 01/12 ne couvrait que les 8 organes x 9 termes.
+//     Poumons et reins cote par cote et placenta : 19 cellules fausses
+//     (reins 13, 16, 18, 19, 20 SA ; ET poumon G 14-15 SA, poumon D 19 SA ;
+//     placenta 17 SA 97.24 pour 80.97). MB_O 252/252 au tableau 4.
+//   . MB_B : 232/234 au tableau 3. BPD 12 SA et cervelet 20 SA ont n = 1 :
+//     l'article ne donne pas d'ET (les « 1 » et « 0 » etaient inventes) ->
+//     null, pas de DS. Unites : externes et radio en cm, cervelet en mm.
+//   . MAR_M / MAR_S : 12-43 SA, 1345/1345 au tableau 2 de Maroun & Graem.
+//   . Rapport poumons/corps : seuils inverses ; < 0,015 avant 28 SA,
+//     < 0,012 a partir de 28 SA (SOFFOET ; Askenazi & Perlman 1979).
+//   . Bugs : Stempfle absent du texte copie ; un seul poumon/rein compte
+//     comme la paire ; Reinitialiser laissait les dates ; date du jour en UTC.
+//
+//  Non controles faute de PDF : formules Hadlock 1984, Adalian 2002,
+//  Stempfle 1995 ; Chitty 2002 ; Redline.
 //
 
 // --- Guihard-Costa 2002 (macro) ---
@@ -278,7 +294,7 @@ const MAR_M={
 14:{FL:15,CR:9.9,CH:13.7,HDC:9.8,Body:53,brain:9.1,"liver 0 1":2.9,"liver 2":2.4,"liver 3":2.3,"lungs 0 1":2,"lungs 2 3":1.5,heart:0.3,"thymus 0 1":0.05,"thymus 2":0.07,"thymus 3":0.05,"spleen 0 1":0.04,"spleen 2 3":0.14,"kidneys 0 1":0.4,"kidneys 2 3":0.3,"adrenals 0 1":0.3,"adrenals 2 3":0.2},
 15:{FL:18,CR:11.1,CH:15.6,HDC:11.1,Body:76.5,brain:12.7,"liver 0 1":4.2,"liver 2":3.3,"liver 3":3.2,"lungs 0 1":2.9,"lungs 2 3":2.1,heart:0.5,"thymus 0 1":0.07,"thymus 2":0.08,"thymus 3":0.06,"spleen 0 1":0.06,"spleen 2 3":0.17,"kidneys 0 1":0.6,"kidneys 2 3":0.5,"adrenals 0 1":0.5,"adrenals 2 3":0.3},
 16:{FL:21,CR:12.4,CH:17.5,HDC:12.4,Body:108,brain:17.3,"liver 0 1":5.9,"liver 2":4.5,"liver 3":4.2,"lungs 0 1":3.9,"lungs 2 3":2.7,heart:0.8,"thymus 0 1":0.11,"thymus 2":0.12,"thymus 3":0.09,"spleen 0 1":0.09,"spleen 2 3":0.17,"kidneys 0 1":0.9,"kidneys 2 3":0.8,"adrenals 0 1":0.6,"adrenals 2 3":0.4},
-17:{FL:24,CR:13.5,CH:19.3,HDC:13.6,Body:147,brain:22.9,"liver 0 1":8.1,"liver 2":6.1,"liver 3":5.4,"lungs 0 1":5.1,"lungs 2 3":3.5,heart:1,thymus_01:0.18,"thymus 0 1":0.18,"thymus 2":0.18,"thymus 3":0.12,"spleen 0 1":0.13,"spleen 2 3":0.16,"kidneys 0 1":1.3,"kidneys 2 3":1.1,"adrenals 0 1":0.8,"adrenals 2 3":0.5},
+17:{FL:24,CR:13.5,CH:19.3,HDC:13.6,Body:147,brain:22.9,"liver 0 1":8.1,"liver 2":6.1,"liver 3":5.4,"lungs 0 1":5.1,"lungs 2 3":3.5,heart:1,"thymus 0 1":0.18,"thymus 2":0.18,"thymus 3":0.12,"spleen 0 1":0.13,"spleen 2 3":0.16,"kidneys 0 1":1.3,"kidneys 2 3":1.1,"adrenals 0 1":0.8,"adrenals 2 3":0.5},
 18:{FL:27,CR:14.7,CH:21.1,HDC:14.8,Body:194,brain:29.4,"liver 0 1":10.7,"liver 2":7.9,"liver 3":6.8,"lungs 0 1":6.4,"lungs 2 3":4.4,heart:1.4,"thymus 0 1":0.3,"thymus 2":0.3,"thymus 3":0.2,"spleen 0 1":0.19,"spleen 2 3":0.15,"kidneys 0 1":1.8,"kidneys 2 3":1.5,"adrenals 0 1":1,"adrenals 2 3":0.7},
 19:{FL:30,CR:15.9,CH:22.9,HDC:16,Body:249,brain:37,"liver 0 1":13.8,"liver 2":10.1,"liver 3":8.4,"lungs 0 1":7.9,"lungs 2 3":5.4,heart:1.7,"thymus 0 1":0.4,"thymus 2":0.4,"thymus 3":0.3,"spleen 0 1":0.3,"spleen 2 3":0.15,"kidneys 0 1":2.4,"kidneys 2 3":2,"adrenals 0 1":1.2,"adrenals 2 3":0.8},
 20:{FL:33,CR:17,CH:24.6,HDC:17.2,Body:312,brain:45.5,"liver 0 1":17.2,"liver 2":12.5,"liver 3":10.2,"lungs 0 1":9.5,"lungs 2 3":6.5,heart:2.1,"thymus 0 1":0.6,"thymus 2":0.5,"thymus 3":0.3,"spleen 0 1":0.4,"spleen 2 3":0.17,"kidneys 0 1":3,"kidneys 2 3":2.5,"adrenals 0 1":1.4,"adrenals 2 3":1},
@@ -343,7 +359,7 @@ const MAR_S={
 
 // --- Muller-Brochut 2018 biometries (12-20 SA, mean/sd/n) ---
 const MB_B={
-12:{CRL:{m:6.82,s:0.73},CFL:{m:8.85,s:1},HC:{m:7.03,s:0.69},TC:{m:5.97,s:0.68},AC:{m:5.32,s:0.76},Foot:{m:0.9,s:0.12},Hand:{m:0.84,s:0.14},BPD:{m:2,s:1},FOD:{m:2.72,s:0.32},T5:{m:1.59,s:0.15},Humerus:{m:0.71,s:0.11},Femur:{m:0.71,s:0.12},Cerebellum:{m:9.9,s:1.41}},
+12:{CRL:{m:6.82,s:0.73},CFL:{m:8.85,s:1},HC:{m:7.03,s:0.69},TC:{m:5.97,s:0.68},AC:{m:5.32,s:0.76},Foot:{m:0.9,s:0.12},Hand:{m:0.84,s:0.14},BPD:{m:2,s:null},FOD:{m:2.72,s:0.32},T5:{m:1.59,s:0.15},Humerus:{m:0.71,s:0.11},Femur:{m:0.71,s:0.12},Cerebellum:{m:9.9,s:1.41}},
 13:{CRL:{m:7.99,s:0.78},CFL:{m:11.11,s:1.02},HC:{m:7.99,s:0.82},TC:{m:6.72,s:0.57},AC:{m:5.51,s:0.72},Foot:{m:1.15,s:0.11},Hand:{m:1,s:0.11},BPD:{m:2.24,s:0.19},FOD:{m:2.85,s:0.23},T5:{m:1.85,s:0.18},Humerus:{m:0.93,s:0.13},Femur:{m:0.89,s:0.15},Cerebellum:{m:11.8,s:0.49}},
 14:{CRL:{m:9.51,s:0.82},CFL:{m:13.2,s:1.19},HC:{m:9.2,s:0.89},TC:{m:7.81,s:0.62},AC:{m:6.56,s:0.8},Foot:{m:1.42,s:0.19},Hand:{m:1.27,s:0.16},BPD:{m:2.55,s:0.19},FOD:{m:3.31,s:0.17},T5:{m:2.19,s:0.16},Humerus:{m:1.25,s:0.14},Femur:{m:1.21,s:0.15},Cerebellum:{m:13.01,s:1.09}},
 15:{CRL:{m:10.67,s:0.83},CFL:{m:15.34,s:1.2},HC:{m:10.78,s:1.21},TC:{m:9.08,s:0.79},AC:{m:7.83,s:1.36},Foot:{m:1.72,s:0.19},Hand:{m:1.52,s:0.19},BPD:{m:3.04,s:0.25},FOD:{m:3.71,s:0.24},T5:{m:2.47,s:0.18},Humerus:{m:1.56,s:0.15},Femur:{m:1.55,s:0.15},Cerebellum:{m:13.84,s:0.88}},
@@ -351,20 +367,20 @@ const MB_B={
 17:{CRL:{m:12.73,s:0.55},CFL:{m:18.55,s:0.9},HC:{m:13.27,s:0.79},TC:{m:11.11,s:0.79},AC:{m:8.56,s:1.05},Foot:{m:2.34,s:0.14},Hand:{m:1.97,s:0.16},BPD:{m:3.63,s:0.23},FOD:{m:4.33,s:0.28},T5:{m:2.98,s:0.23},Humerus:{m:2.12,s:0.13},Femur:{m:2.13,s:0.13},Cerebellum:{m:16.25,s:0.88}},
 18:{CRL:{m:13.89,s:0.66},CFL:{m:20.49,s:0.65},HC:{m:14.58,s:0.97},TC:{m:11.9,s:0.88},AC:{m:9.45,s:0.76},Foot:{m:2.62,s:0.21},Hand:{m:2.32,s:0.2},BPD:{m:3.89,s:0.36},FOD:{m:4.93,s:0.22},T5:{m:3.24,s:0.25},Humerus:{m:2.41,s:0.12},Femur:{m:2.45,s:0.17},Cerebellum:{m:17.65,s:0.5}},
 19:{CRL:{m:15.18,s:0.71},CFL:{m:22.88,s:1.58},HC:{m:15.82,s:1.35},TC:{m:12.64,s:0.47},AC:{m:10.34,s:1.3},Foot:{m:2.95,s:0.18},Hand:{m:2.42,s:0.08},BPD:{m:4.3,s:0.28},FOD:{m:5.44,s:0.32},T5:{m:3.4,s:0.2},Humerus:{m:2.75,s:0.12},Femur:{m:2.9,s:0.21},Cerebellum:{m:19.25,s:0.35}},
-20:{CRL:{m:16.67,s:0.46},CFL:{m:25.48,s:1.23},HC:{m:16.88,s:0.68},TC:{m:14.23,s:0.13},AC:{m:11.97,s:1.12},Foot:{m:3.31,s:0.18},Hand:{m:2.72,s:0.15},BPD:{m:4.38,s:0.04},FOD:{m:5.93,s:0.04},T5:{m:3.63,s:0.08},Humerus:{m:3,s:0.11},Femur:{m:3.1,s:0.14},Cerebellum:{m:20,s:0}}
+20:{CRL:{m:16.67,s:0.46},CFL:{m:25.48,s:1.23},HC:{m:16.88,s:0.68},TC:{m:14.23,s:0.13},AC:{m:11.97,s:1.12},Foot:{m:3.31,s:0.18},Hand:{m:2.72,s:0.15},BPD:{m:4.38,s:0.04},FOD:{m:5.93,s:0.04},T5:{m:3.63,s:0.08},Humerus:{m:3,s:0.11},Femur:{m:3.1,s:0.14},Cerebellum:{m:20,s:null}}
 };
 
 // --- Muller-Brochut 2018 organes (12-20 SA) ---
 const MB_O={
 12:{Fetus:{m:17.86,s:4.80},Brain:{m:3.6,s:2.03},Thymus:{m:0.07,s:0.05},Heart:{m:0.15,s:0.09},Lungs:{m:0.49,s:0.24},Liver:{m:1.15,s:0.43},Spleen:{m:0.05,s:0.07},Kidneys:{m:0.2,s:0.13},Adrenals:{m:0.10,s:0.06},Placenta:{m:39.02,s:42.32},Right_Lung:{m:null},Left_Lung:{m:null},Right_Kidney:{m:null},Left_Kidney:{m:null}},
-13:{Fetus:{m:28.11,s:6.41},Brain:{m:5.26,s:1.14},Thymus:{m:0.03,s:0.01},Heart:{m:0.21,s:0.06},Lungs:{m:0.89,s:0.29},Liver:{m:1.49,s:0.30},Spleen:{m:0.03,s:0.03},Kidneys:{m:0.21,s:0.07},Adrenals:{m:0.14,s:0.06},Placenta:{m:43.86,s:14.91},Right_Lung:{m:0.45,s:0.16},Left_Lung:{m:0.39,s:0.14},Right_Kidney:{m:0.91,s:0.03},Left_Kidney:{m:0.91,s:0.03}},
-14:{Fetus:{m:45.88,s:10.58},Brain:{m:7.96,s:2.03},Thymus:{m:0.08,s:0.11},Heart:{m:0.33,s:0.12},Lungs:{m:1.52,s:0.43},Liver:{m:2.36,s:0.52},Spleen:{m:0.05,s:0.04},Kidneys:{m:0.36,s:0.13},Adrenals:{m:0.25,s:0.08},Placenta:{m:51.64,s:21.53},Right_Lung:{m:0.81,s:0.23},Left_Lung:{m:0.67,s:0.22},Right_Kidney:{m:0.18,s:0.08},Left_Kidney:{m:0.18,s:0.07}},
-15:{Fetus:{m:69.41,s:13.07},Brain:{m:11.33,s:2.21},Thymus:{m:0.09,s:0.06},Heart:{m:0.46,s:0.15},Lungs:{m:2.34,s:0.58},Liver:{m:3.37,s:0.66},Spleen:{m:0.07,s:0.06},Kidneys:{m:0.53,s:0.15},Adrenals:{m:0.35,s:0.12},Placenta:{m:63.44,s:17.18},Right_Lung:{m:1.23,s:0.39},Left_Lung:{m:0.99,s:0.33},Right_Kidney:{m:0.25,s:0.05},Left_Kidney:{m:0.25,s:0.06}},
-16:{Fetus:{m:98.60,s:11.60},Brain:{m:15.48,s:3.19},Thymus:{m:0.12,s:0.04},Heart:{m:0.64,s:0.12},Lungs:{m:3.04,s:0.55},Liver:{m:4.63,s:0.78},Spleen:{m:0.09,s:0.06},Kidneys:{m:0.71,s:0.19},Adrenals:{m:0.44,s:0.09},Placenta:{m:74.24,s:18.09},Right_Lung:{m:1.69,s:0.32},Left_Lung:{m:1.44,s:0.25},Right_Kidney:{m:0.51,s:0.19},Left_Kidney:{m:0.35,s:0.08}},
-17:{Fetus:{m:125.21,s:17.84},Brain:{m:20.13,s:2.62},Thymus:{m:0.22,s:0.13},Heart:{m:0.80,s:0.19},Lungs:{m:3.93,s:0.61},Liver:{m:6.07,s:1.07},Spleen:{m:0.10,s:0.04},Kidneys:{m:1.11,s:0.33},Adrenals:{m:0.61,s:0.17},Placenta:{m:97.24,s:24.08},Right_Lung:{m:2.13,s:0.36},Left_Lung:{m:1.77,s:0.29},Right_Kidney:{m:0.55,s:0.17},Left_Kidney:{m:0.56,s:0.17}},
-18:{Fetus:{m:172.04,s:25.16},Brain:{m:26.26,s:4.48},Thymus:{m:0.24,s:0.06},Heart:{m:1.14,s:0.36},Lungs:{m:4.89,s:0.76},Liver:{m:7.92,s:1.21},Spleen:{m:0.15,s:0.04},Kidneys:{m:1.43,s:0.20},Adrenals:{m:0.90,s:0.23},Placenta:{m:91.64,s:16.91},Right_Lung:{m:2.67,s:0.45},Left_Lung:{m:2.24,s:0.35},Right_Kidney:{m:0.88,s:0.35},Left_Kidney:{m:0.86,s:0.29}},
-19:{Fetus:{m:228.47,s:43.37},Brain:{m:34.58,s:5.02},Thymus:{m:0.35,s:0.04},Heart:{m:1.65,s:0.43},Lungs:{m:6.09,s:0.25},Liver:{m:10.77,s:1.45},Spleen:{m:0.20,s:0.08},Kidneys:{m:1.76,s:0.51},Adrenals:{m:1.05,s:0.24},Placenta:{m:120.83,s:29.96},Right_Lung:{m:3.37,s:0.90},Left_Lung:{m:2.79,s:0.14},Right_Kidney:{m:null},Left_Kidney:{m:null}},
-20:{Fetus:{m:306.50,s:26.71},Brain:{m:46,s:0.57},Thymus:{m:0.45,s:0.14},Heart:{m:1.99,s:0.18},Lungs:{m:6.64,s:1.15},Liver:{m:12.76,s:1.23},Spleen:{m:0.35,s:0.05},Kidneys:{m:2.63,s:0.63},Adrenals:{m:1.27,s:0.32},Placenta:{m:116,s:22.98},Right_Lung:{m:3.63,s:0.95},Left_Lung:{m:2.97,s:0.74},Right_Kidney:{m:1.22,s:0.17},Left_Kidney:{m:1.16,s:0.16}}
+13:{Fetus:{m:28.11,s:6.41},Brain:{m:5.26,s:1.14},Thymus:{m:0.03,s:0.01},Heart:{m:0.21,s:0.06},Lungs:{m:0.89,s:0.29},Liver:{m:1.49,s:0.30},Spleen:{m:0.03,s:0.03},Kidneys:{m:0.21,s:0.07},Adrenals:{m:0.14,s:0.06},Placenta:{m:43.86,s:14.91},Right_Lung:{m:0.45,s:0.16},Left_Lung:{m:0.39,s:0.14},Right_Kidney:{m:0.1,s:0.03},Left_Kidney:{m:0.1,s:0.03}},
+14:{Fetus:{m:45.88,s:10.58},Brain:{m:7.96,s:2.03},Thymus:{m:0.08,s:0.11},Heart:{m:0.33,s:0.12},Lungs:{m:1.52,s:0.43},Liver:{m:2.36,s:0.52},Spleen:{m:0.05,s:0.04},Kidneys:{m:0.36,s:0.13},Adrenals:{m:0.25,s:0.08},Placenta:{m:51.64,s:21.53},Right_Lung:{m:0.81,s:0.23},Left_Lung:{m:0.67,s:0.2},Right_Kidney:{m:0.18,s:0.08},Left_Kidney:{m:0.18,s:0.07}},
+15:{Fetus:{m:69.41,s:13.07},Brain:{m:11.33,s:2.21},Thymus:{m:0.09,s:0.06},Heart:{m:0.46,s:0.15},Lungs:{m:2.34,s:0.58},Liver:{m:3.37,s:0.66},Spleen:{m:0.07,s:0.06},Kidneys:{m:0.53,s:0.15},Adrenals:{m:0.35,s:0.12},Placenta:{m:63.44,s:17.18},Right_Lung:{m:1.23,s:0.39},Left_Lung:{m:0.99,s:0.3},Right_Kidney:{m:0.25,s:0.05},Left_Kidney:{m:0.25,s:0.06}},
+16:{Fetus:{m:98.60,s:11.60},Brain:{m:15.48,s:3.19},Thymus:{m:0.12,s:0.04},Heart:{m:0.64,s:0.12},Lungs:{m:3.04,s:0.55},Liver:{m:4.63,s:0.78},Spleen:{m:0.09,s:0.06},Kidneys:{m:0.71,s:0.19},Adrenals:{m:0.44,s:0.09},Placenta:{m:74.24,s:18.09},Right_Lung:{m:1.69,s:0.32},Left_Lung:{m:1.44,s:0.25},Right_Kidney:{m:0.35,s:0.08},Left_Kidney:{m:0.37,s:0.1}},
+17:{Fetus:{m:125.21,s:17.84},Brain:{m:20.13,s:2.62},Thymus:{m:0.22,s:0.13},Heart:{m:0.80,s:0.19},Lungs:{m:3.93,s:0.61},Liver:{m:6.07,s:1.07},Spleen:{m:0.10,s:0.04},Kidneys:{m:1.11,s:0.33},Adrenals:{m:0.61,s:0.17},Placenta:{m:80.97,s:24.08},Right_Lung:{m:2.13,s:0.36},Left_Lung:{m:1.77,s:0.29},Right_Kidney:{m:0.55,s:0.17},Left_Kidney:{m:0.56,s:0.17}},
+18:{Fetus:{m:172.04,s:25.16},Brain:{m:26.26,s:4.48},Thymus:{m:0.24,s:0.06},Heart:{m:1.14,s:0.36},Lungs:{m:4.89,s:0.76},Liver:{m:7.92,s:1.21},Spleen:{m:0.15,s:0.04},Kidneys:{m:1.43,s:0.20},Adrenals:{m:0.90,s:0.23},Placenta:{m:91.64,s:16.91},Right_Lung:{m:2.67,s:0.45},Left_Lung:{m:2.24,s:0.35},Right_Kidney:{m:0.7,s:0.1},Left_Kidney:{m:0.71,s:0.11}},
+19:{Fetus:{m:228.47,s:43.37},Brain:{m:34.58,s:5.02},Thymus:{m:0.35,s:0.04},Heart:{m:1.65,s:0.43},Lungs:{m:6.09,s:0.25},Liver:{m:10.77,s:1.45},Spleen:{m:0.20,s:0.08},Kidneys:{m:1.76,s:0.51},Adrenals:{m:1.05,s:0.24},Placenta:{m:120.83,s:29.96},Right_Lung:{m:3.37,s:0.09},Left_Lung:{m:2.79,s:0.14},Right_Kidney:{m:0.88,s:0.35},Left_Kidney:{m:0.86,s:0.29}},
+20:{Fetus:{m:306.50,s:26.71},Brain:{m:46,s:0.57},Thymus:{m:0.45,s:0.14},Heart:{m:1.99,s:0.18},Lungs:{m:6.64,s:1.15},Liver:{m:12.76,s:1.23},Spleen:{m:0.35,s:0.05},Kidneys:{m:2.63,s:0.63},Adrenals:{m:1.27,s:0.32},Placenta:{m:116,s:22.98},Right_Lung:{m:3.63,s:0.95},Left_Lung:{m:2.97,s:0.74},Right_Kidney:{m:1.22,s:0.17},Left_Kidney:{m:1.12,s:0.16}}
 };
 
 // --- Chitty 2002 (P50 et SD, 12-42 SA) ---
@@ -510,9 +526,9 @@ function autoSum(organ){
   if(!isNaN(d)&&!isNaN(g)){
     tot.value=Math.round((d+g)*1000)/1000;
     document.getElementById(p.tag).textContent='(auto)';
-  }else if(!isNaN(d)||!isNaN(g)){
-    tot.value=(!isNaN(d)?d:g);
-    document.getElementById(p.tag).textContent='(partiel)';
+  }else{
+    tot.value='';   // un seul côté : ses DS sont sur sa propre ligne, pas sur la paire
+    document.getElementById(p.tag).textContent=(!isNaN(d)||!isNaN(g))?'(un seul côté)':'';
   }
   recompute();
 }
@@ -578,6 +594,7 @@ function lookupZ(item,sa,rawVal,grade){
 //  RENDER
 // ============================================================
 function recompute(){
+  const [s1,s2]=calcStempfle();
   const sa=parseInt(gaSelect.value);
   const grade=document.getElementById('grade').value;
   if(!sa){document.getElementById('resWrap').innerHTML='<p style="color:#6b7280;font-size:13px">Selectionnez un age gestationnel pour voir les resultats.</p>';return;}
@@ -635,20 +652,17 @@ function recompute(){
   }
   document.getElementById('ageBox').innerHTML=ageHtml;
 
-  // Stempfle
-  calcStempfle();
-
   // LBWR
   const masse=parseFloat(document.getElementById('in_masse')?.value);
   const poumons=parseFloat(document.getElementById('in_poumons')?.value);
   const alertEl=document.getElementById('lbwrAlert');
   if(!isNaN(masse)&&masse>0&&!isNaN(poumons)&&poumons>0){
     const lbwr=poumons/masse;
-    const threshold=sa<28?0.012:0.015;
+    const threshold=sa<28?0.015:0.012;
     if(lbwr<threshold){
-      alertEl.innerHTML=`Hypoplasie pulmonaire (De Paepe) : LBWR = ${lbwr.toFixed(4)} &lt; ${threshold} (seuil ${sa<28?'avant':'apres'} 28 SA)`;
+      alertEl.innerHTML=`Hypoplasie pulmonaire (Askenazi &amp; Perlman 1979) : LBWR = ${lbwr.toFixed(4)} &lt; ${threshold} (seuil ${sa<28?'avant':'apres'} 28 SA)`;
       alertEl.classList.add('show');
-      copyRows.push(`\nALERTE : LBWR = ${lbwr.toFixed(4)} < ${threshold} — Hypoplasie pulmonaire (De Paepe)`);
+      copyRows.push(`\nALERTE : LBWR = ${lbwr.toFixed(4)} < ${threshold} — Hypoplasie pulmonaire (Askenazi & Perlman 1979)`);
     }else{alertEl.classList.remove('show');}
   }else{alertEl.classList.remove('show');}
 
@@ -656,8 +670,6 @@ function recompute(){
   window._copyData=`BIOMETRIES FOETALES — ${sa} SA — Grade maceration ${grade}\n\n${copyHdr}\n${copyRows.join('\n')}`;
 
   // Stempfle copy
-  const s1=parseFloat(document.getElementById('score1').textContent.match(/[\d.]+/)?.[0]);
-  const s2=parseFloat(document.getElementById('score2').textContent.match(/[\d.]+/)?.[0]);
   if(s1>16.2||s2>14.6){
     window._copyData+=`\n\nMATURITE OSSEUSE (Stempfle)\nFormule 1 : ${s1?.toFixed(2)||'—'} GW\nFormule 2 : ${s2?.toFixed(2)||'—'} GW`;
   }
@@ -669,6 +681,7 @@ function calcStempfle(){
   const s2=14.6+v('s2_dfe')+v('s2_tal')+v('s2_ste')+v('s2_isr')+v('s2_irm')+v('s2_itm');
   document.getElementById('score1').textContent=`F1 = ${s1.toFixed(2)} GW`;
   document.getElementById('score2').textContent=`F2 = ${s2.toFixed(2)} GW`;
+  return [s1,s2];
 }
 
 function copyTable(){
@@ -698,6 +711,9 @@ function resetAll(){
   manualOverride.poumons=false;manualOverride.reins=false;
   document.getElementById('auto_poumons').textContent='';
   document.getElementById('auto_reins').textContent='';
+  document.getElementById('ddr').value='';
+  document.getElementById('dateExam').value='';
+  document.getElementById('gaCalcBox').style.display='none';
   calcStempfle();
 }
 </script>
