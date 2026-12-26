@@ -99,7 +99,7 @@ def main():
         chk(f"{rel} expose relire()", bool(re.search(r'\bfunction\s+relire\s*\(', txt)))
 
     radio_txt = (DEPOT / "Radio/radio.html").read_text(encoding="utf-8")
-    chk("radio.html : « agenesie sacree » → HP:0002827", '"agenesie sacree"' in radio_txt)
+    chk("radio.html : « agenesie sacree » → HP:0010305", '["agenesie sacree"], code:"HP:0010305"' in radio_txt)
 
     # micro/assembler.py : apostrophe dans un titre et base -presence
     chk("assembler.nom_base détecte -presence",

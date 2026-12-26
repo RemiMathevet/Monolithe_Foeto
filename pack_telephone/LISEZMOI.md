@@ -7,7 +7,7 @@ Dans l'ordre de l'examen :
 
 - `examen_clinique.html` — Examen clinique externe (v2.2.1)
 - `biometrie_clinique.html` — Biométrie clinique (v1.3.1)
-- `radio.html` — Imagerie radiologique (v1.0.1)
+- `radio.html` — Imagerie radiologique (v1.0.2)
 - `autopsie.html` — Autopsie — examen interne (v2.1.1)
 - `neuropath.html` — Neuropathologie — examen de l'encéphale fixé (v1.1.1)
 - `macro_placenta.html` — Macro placentaire — pièce fraîche (v1.2.1)

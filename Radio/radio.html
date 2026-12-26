@@ -340,7 +340,7 @@ table.os .zc.out{color:var(--amber)} table.os .zc.far{color:var(--alert)}
 
 var MODULE = "radio";
 var SCHEMA = "0.1.0";
-var VERSION = "1.0.1";   /* version du document ; à incrémenter à chaque diffusion */
+var VERSION = "1.0.2";   /* version du document ; à incrémenter à chaque diffusion */
 var DB_NAME = "foeto-radio", DB_VER = 1, db = null;
 
 var CHITTY = {
@@ -441,22 +441,23 @@ var CHIPS = {
 /* ── HPO — repris de RADIO_HPO_MAP de static/js/admin_radio.js ────────────────
    Le hub interroge son index HPO côté serveur ; hors ligne, seule la partie
    statique du mapping est transposable, ce qui couvre les chips, les mots-clés
-   des zones de texte et le seuil de micromélie.                             */
+   des zones de texte et le seuil de micromélie.
+   Codes et libellés contrôlés un par un contre hp.obo (2026-09-01).         */
 var HPO_CHIPS = {
   thorax: {
-    "En tonneau":  { code:"HP:0000774", fr:"Thorax étroit" },
+    "En tonneau":  { code:"HP:0001552", fr:"Thorax en tonneau" },
     "Étroit":      { code:"HP:0000774", fr:"Thorax étroit" },
     "Asymétrique": { code:"HP:0001555", fr:"Asymétrie thoracique" }
   },
   vertebres: {
-    "Fentes":                   { code:"HP:0003422", fr:"Anomalie vertébrale" },
+    "Fentes":                   { code:"HP:0008428", fr:"Fentes vertébrales" },
     "Hémivertèbres":            { code:"HP:0002937", fr:"Hémivertèbre" },
-    "Anomalie de segmentation": { code:"HP:0003468", fr:"Anomalie de segmentation vertébrale" }
+    "Anomalie de segmentation": { code:"HP:0003422", fr:"Anomalie de segmentation vertébrale" }
   },
   os: {
     "Déminéralisés":                { code:"HP:0004349", fr:"Déminéralisation osseuse" },
     "Fractures":                    { code:"HP:0002757", fr:"Fractures" },
-    "Bandes claires métaphysaires": { code:"HP:0003416", fr:"Métaphyses évasées" },
+    "Bandes claires métaphysaires": { code:"HP:0000944", fr:"Anomalie métaphysaire" },
     "Incurvés":                     { code:"HP:0006487", fr:"Incurvation des os longs" }
   }
 };
@@ -465,29 +466,31 @@ var HPO_MOTS = [
   { m:["demineralise","demineralisation","osteopenie"], code:"HP:0004349", fr:"Déminéralisation osseuse" },
   { m:["incurve","bowing","arque","incurvation"], code:"HP:0006487", fr:"Incurvation des os longs" },
   { m:["micromelie","micromele"], code:"HP:0002983", fr:"Micromélie" },
-  { m:["rhizomelie","rhizomele"], code:"HP:0003026", fr:"Rhizomélie" },
-  { m:["polydactylie"], code:"HP:0001161", fr:"Polydactylie" },
+  { m:["rhizomelie","rhizomele"], code:"HP:0008905", fr:"Rhizomélie" },
+  { m:["polydactylie"], code:"HP:0010442", fr:"Polydactylie" },
   { m:["syndactylie"], code:"HP:0001159", fr:"Syndactylie" },
   { m:["brachydactylie"], code:"HP:0001156", fr:"Brachydactylie" },
-  { m:["craniosynostose","craniostenose"], code:"HP:0002676", fr:"Craniosténose" },
+  { m:["craniosynostose","craniostenose"], code:"HP:0001363", fr:"Craniosténose" },
   { m:["platyspondylie"], code:"HP:0000926", fr:"Platyspondylie" },
   { m:["arthrogrypose"], code:"HP:0002804", fr:"Arthrogrypose" },
   { m:["pied bot","talipes","varus equin"], code:"HP:0001762", fr:"Pied bot varus équin" },
-  { m:["aplasie radiale","absence radius","anomalie radiale"], code:"HP:0002973", fr:"Anomalie radiale" },
-  { m:["agenesie sacree","agenese sacree"], code:"HP:0002827", fr:"Défaut d'ossification du sacrum" },
+  { m:["aplasie radiale","absence radius"], code:"HP:0003974", fr:"Absence de radius" },
+  { m:["anomalie radiale"], code:"HP:0002818", fr:"Anomalie radiale" },
+  { m:["agenesie sacree"], code:"HP:0010305", fr:"Absence de sacrum" },
   { m:["scoliose"], code:"HP:0002650", fr:"Scoliose" },
   { m:["osteosclerose","osteocondensation"], code:"HP:0011001", fr:"Ostéosclérose" },
-  { m:["calcification","punctata","ponctuee"], code:"HP:0002645", fr:"Calcifications ponctuées" },
-  { m:["dysostose","dysostosis"], code:"HP:0002652", fr:"Dysostose multiplex" },
-  { m:["luxation","dislocation"], code:"HP:0002999", fr:"Luxation articulaire congénitale" },
+  { m:["punctata","ponctuee"], code:"HP:0002832", fr:"Calcifications ponctuées" },
+  { m:["dysostose multiplex","dysostosis multiplex"], code:"HP:0000943", fr:"Dysostose multiplex" },
+  { m:["luxation","dislocation"], code:"HP:0001373", fr:"Luxation articulaire" },
   { m:["contracture"], code:"HP:0001371", fr:"Contracture articulaire" },
   { m:["hyperlaxite","hypermobilite"], code:"HP:0001382", fr:"Hyperlaxité articulaire" },
   { m:["anomalie costale","cotes surnumeraires","cotes absentes"], code:"HP:0000772", fr:"Anomalie costale" },
-  { m:["pectus","carinatum"], code:"HP:0000767", fr:"Pectus carinatum" },
-  { m:["os wormien"], code:"HP:0000689", fr:"Os wormiens" },
-  { m:["hypoplasie clavicule","clavicule hypoplasique"], code:"HP:0000885", fr:"Hypoplasie claviculaire" },
-  { m:["iliaques petits","os iliaques"], code:"HP:0003312", fr:"Os iliaques anormaux" },
-  { m:["maturation avancee","avance osseuse"], code:"HP:0005257", fr:"Maturation squelettique avancée" }
+  { m:["carinatum"], code:"HP:0000768", fr:"Pectus carinatum" },
+  { m:["excavatum"], code:"HP:0000767", fr:"Pectus excavatum" },
+  { m:["os wormien"], code:"HP:0002645", fr:"Os wormiens" },
+  { m:["hypoplasie clavicule","clavicule hypoplasique"], code:"HP:0000894", fr:"Hypoplasie claviculaire" },
+  { m:["iliaques petits","os iliaques"], code:"HP:0002867", fr:"Os iliaques anormaux" },
+  { m:["maturation avancee","avance osseuse"], code:"HP:0005616", fr:"Maturation squelettique avancée" }
 ];
 var HPO_MICROMELIE = { code:"HP:0002983", fr:"Micromélie" };
 
@@ -1029,6 +1032,11 @@ async function autotest(){
   chk("HPO depuis les chips",     $("hpoListe").textContent.indexOf("HP:0002757") >= 0);
   set("remarques", "scoliose dorsale marquée");
   chk("HPO depuis le texte",      $("hpoListe").textContent.indexOf("HP:0002650") >= 0);
+  set("remarques", "pectus excavatum, calcification hépatique");
+  chk("excavatum ≠ carinatum",    $("hpoListe").textContent.indexOf("HP:0000767") >= 0 &&
+                                  $("hpoListe").textContent.indexOf("HP:0000768") < 0);
+  chk("calcification ≠ ponctuée", $("hpoListe").textContent.indexOf("HP:0002832") < 0);
+  set("remarques", "scoliose dorsale marquée");
 
   var m0 = $("matGrille").children[0];
   clic(m0); chk("maturation présent", m0.dataset.etat === "present");
