@@ -222,8 +222,9 @@ td:first-child{color:var(--ink-soft);white-space:nowrap;padding-right:12px}
 
 var MODULE = "macro_placenta";
 var SCHEMA = "0.2.1";   /* 0.2.0 : indication ; masse parée dans sa section "paree" ;
-                           0.2.1 : clé facultative "dictees" (clips audio en base64) */
-var VERSION = "1.2.1";   /* version du document ; à incrémenter à chaque diffusion */
+                           0.2.1 : clé facultative "dictees" (clips audio en base64) ;
+                           champs facultatifs apgar_1/5/10 depuis la 1.3.0, même schéma */
+var VERSION = "1.3.0";   /* version du document ; à incrémenter à chaque diffusion */
 var DB_NAME = "foeto-macro-placenta", DB_VER = 2, db = null;   /* 2 : store "clips" */
 
 /* ── Sections ───────────────────────────────────────────────────────────────
@@ -236,6 +237,9 @@ var SECTIONS = [
       {id:"indication",    l:"Indication",   t:"un",
        d:["MFIU","IMG","Accouchement prématuré","Naissance vivante","Fausse couche tardive","Réduction / gémellaire","Autre"]},
       {id:"indication_detail", l:"Indication — précision", t:"texte"},
+      {id:"apgar_1",       l:"Apgar 1 min",  t:"num", u:"/10", min:0,  max:10, pas:1},
+      {id:"apgar_5",       l:"Apgar 5 min",  t:"num", u:"/10", min:0,  max:10, pas:1},
+      {id:"apgar_10",      l:"Apgar 10 min", t:"num", u:"/10", min:0,  max:10, pas:1},
       {id:"terme_sa",      l:"Terme",        t:"num", u:"SA",  min:10, max:45, pas:1},
       {id:"terme_jours",   l:"+ jours",      t:"num", u:"j",   min:0,  max:6,  pas:1},
       {id:"terme_source",  l:"Datation",     t:"un",  d:["DDR","Écho T1","Inconnu"]},
@@ -1249,6 +1253,7 @@ async function autotest(){
   chk("masse parée avant les tranches", SECTIONS.map(function(s){ return s.id; }).indexOf("paree") ===
                                         SECTIONS.map(function(s){ return s.id; }).indexOf("tranches") - 1);
   chk("indication en tête",       SECTIONS[0].champs[0].id === "indication" && champDef("indication").d.indexOf("MFIU") >= 0);
+  chk("Apgar sous l'indication",  SECTIONS[0].champs.slice(2, 5).map(function(c){ return c.id; }).join() === "apgar_1,apgar_5,apgar_10");
   chk("normDossier 26p0123",      normDossier("26p0123") === "26P0123");
   chk("dossier vide refusé", !dossierOk("  "));
   chk("section d'un cliché",      sectionDeCliche("photo_basale") === "galette");
@@ -1268,6 +1273,8 @@ async function autotest(){
   set("f_remarques_basale", "dépôts fibrineux en carte de géographie");
   chk("nombre lu",                valeur("terme_sa") === 34);
   chk("champ vide à null",        valeur("epaisseur") === null);
+  set("f_apgar_1", "0");
+  chk("Apgar 0 gardé",            valeur("apgar_1") === 0 && renseigne("apgar_1") && valeur("apgar_5") === null);
   chk("texte lu",                 valeur("remarques_basale").indexOf("carte de géographie") > 0);
   chk("rapport fœto-placentaire", $("rapportHint").textContent.indexOf("5.00") >= 0);
   chk("rapport non tranché",      $("rapportHint").textContent.indexOf("percentile") >= 0);
