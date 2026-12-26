@@ -140,12 +140,16 @@ def date_bamara(prefixe, iso, precision=None):
     if not iso:
         return o
     p = str(iso).split("-")
-    if p[0]:
-        o[prefixe + "_year"] = int(p[0])
-    if len(p) > 1 and p[1]:
-        o[prefixe + "_month"] = int(p[1])
-    if len(p) > 2 and p[2]:
-        o[prefixe + "_day"] = int(p[2])
+    try:
+        if p[0]:
+            o[prefixe + "_year"] = int(p[0])
+        if len(p) > 1 and p[1]:
+            o[prefixe + "_month"] = int(p[1])
+        if len(p) > 2 and p[2]:
+            o[prefixe + "_day"] = int(p[2])
+    except ValueError:
+        return {prefixe + "_year": None, prefixe + "_month": None,
+                prefixe + "_day": None, prefixe + "_mask": None}
     if o[prefixe + "_day"] is not None and o[prefixe + "_month"] is not None \
        and precision in (None, "jour"):
         o[prefixe + "_mask"] = 0

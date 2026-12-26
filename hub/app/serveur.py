@@ -406,6 +406,7 @@ def creer_app(racine: Path, depot: Path = None, hotes=None):
         if not brut:
             return erreur("corps vide")
         cx = base()
+        enveloppe = None
         try:
             try:
                 enveloppe = json.loads(brut.decode("utf-8-sig"))
@@ -569,9 +570,14 @@ def creer_app(racine: Path, depot: Path = None, hotes=None):
         inconnu redevient ingérable sans qu'on aille le déplacer à la main.
         """
         src = (racine / "rejets" / nom).resolve()
-        if src.parent != (racine / "rejets").resolve() or not src.is_file():
+        if src.parent != (racine / "rejets").resolve() or not src.is_file() or src.suffix != ".json":
             return erreur("fichier de rejet introuvable", 404)
-        cible = racine / "arrivee" / re.sub(r"^\d{8}-\d{6}_", "", src.name)
+        base_nom = re.sub(r"^\d{8}-\d{6}_", "", src.name)
+        cible = racine / "arrivee" / base_nom
+        n = 2
+        while cible.exists():
+            cible = racine / "arrivee" / f"{Path(base_nom).stem}-{n}.json"
+            n += 1
         src.replace(cible)
         motif = Path(str(src) + ".txt")
         if motif.exists():
@@ -1037,8 +1043,9 @@ def creer_app(racine: Path, depot: Path = None, hotes=None):
     # ── Clichés ────────────────────────────────────────────────────────────
     @app.get("/photos/<path:rel>")
     def photo(rel):
-        cible = (racine / "photos" / rel).resolve()
-        if not str(cible).startswith(str((racine / "photos").resolve())):
+        racine_photos = (racine / "photos").resolve()
+        cible = (racine_photos / rel).resolve()
+        if not cible.is_relative_to(racine_photos):
             return erreur("chemin refusé", 403)
         if not cible.is_file():
             return erreur("cliché introuvable", 404)

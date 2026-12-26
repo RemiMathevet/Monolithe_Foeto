@@ -31,6 +31,7 @@ Le fichier produit est autonome : double-clic, aucun réseau.
 """
 
 import argparse
+import json
 import re
 import unicodedata
 from pathlib import Path
@@ -81,7 +82,8 @@ def nom_base(html, module):
     # La forme concaténée d'abord : sinon la première chaîne entre guillemets
     # de « "foeto-" + MODULE » serait prise pour le nom complet.
     if re.search(r'var DB_NAME\s*=\s*"foeto-"\s*\+\s*MODULE', html):
-        return "foeto-" + module
+        presence = bool(re.search(r'\bvar\s+ETATS\s*=\s*"presence"', html))
+        return "foeto-" + module + ("-presence" if presence else "")
     m = re.search(r'var DB_NAME\s*=\s*"([^"]+)"\s*[,;]', html)
     return m.group(1) if m else "foeto-" + module
 
@@ -675,7 +677,7 @@ def assembler(organes, sortie: Path):
             .replace("__SLUG__", sortie.stem)
             .replace("__VERSION__", VERSION)
             .replace("__SOURCES__", "\n".join(sources))
-            .replace("__ORGANES__", repr(meta).replace("'", '"')))
+            .replace("__ORGANES__", json.dumps(meta, ensure_ascii=False)))
     sortie.write_text(page, encoding="utf-8", newline="\n")
     return sortie, meta
 

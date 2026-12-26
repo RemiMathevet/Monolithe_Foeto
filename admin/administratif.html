@@ -871,6 +871,17 @@ $("btnExport").onclick = function(){
         + out.grossesse.chronologie.length + " ligne(s) de suivi exporté(s)."
         + (out.coherence.length ? " " + out.coherence.length + " point(s) à vérifier." : ""));
 };
+async function relire(o){
+  if (o.module && o.module !== MODULE) throw new Error("module « " + o.module + " », attendu « " + MODULE + " »");
+  if (!o.identite) throw new Error("aucune clé « identite »");
+  if (o.dossier) $("dossier").value = normDossier(o.dossier);
+  if (o.operateur) $("operateur").value = o.operateur;
+  await majDossier();
+  if (!dossier) throw new Error("numéro de dossier absent ou opérateur manquant");
+  appliquer(o);
+  enregistrer();
+  return true;
+}
 $("btnImport").onclick = function(){ $("jsonPick").click(); };
 $("jsonPick").addEventListener("change", function(){
   var f = this.files[0]; this.value = "";
@@ -878,15 +889,7 @@ $("jsonPick").addEventListener("change", function(){
   var fr = new FileReader();
   fr.onload = async function(){
     try {
-      var o = JSON.parse(String(fr.result));
-      if (o.module && o.module !== MODULE) throw new Error("module « " + o.module + " », attendu « " + MODULE + " »");
-      if (!o.identite) throw new Error("aucune clé « identite »");
-      if (o.dossier) $("dossier").value = normDossier(o.dossier);
-      if (o.operateur) $("operateur").value = o.operateur;
-      await majDossier();
-      if (!dossier) throw new Error("numéro de dossier absent ou opérateur manquant");
-      appliquer(o);
-      enregistrer();
+      await relire(JSON.parse(String(fr.result)));
       flash("Saisie relue.");
     } catch(e){ flash("Relecture impossible : " + e.message); }
   };

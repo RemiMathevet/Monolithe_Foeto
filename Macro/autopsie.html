@@ -549,7 +549,12 @@ function chipHTML(c){
          (c.id ? ' data-hpo="' + esc(c.id) + '"' : '') + '>' + esc(c.l) + '</button>';
 }
 function chipTrouver(id, hpo){
-  return $("ch_" + id).querySelector('.chip[data-hpo="' + hpo + '"]');
+  var box = $("ch_" + id);
+  if (!box) return null;
+  for (var i = 0; i < box.children.length; i++){
+    if (box.children[i].dataset.hpo === hpo) return box.children[i];
+  }
+  return null;
 }
 /* ajoute (ou active) une chip codée dans le champ — depuis la liste ou la recherche.
    Champ à choix unique : elle remplace la valeur en place. */
