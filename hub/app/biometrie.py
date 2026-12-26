@@ -18,6 +18,7 @@ ces fichiers, le hub reprend le z des modules et le dit.
 """
 
 import json
+import math
 from pathlib import Path
 
 SEUIL_ALERTE = 2.0        # au-delà, on le signale
@@ -79,7 +80,10 @@ def z(valeur, moy, sd):
     if valeur is None or moy is None or sd in (None, 0):
         return None
     try:
-        return round((float(valeur) - float(moy)) / float(sd), 2)
+        v, m, s = float(valeur), float(moy), float(sd)
+        if not (math.isfinite(v) and math.isfinite(m) and math.isfinite(s)) or s == 0:
+            return None
+        return round((v - m) / s, 2)
     except (TypeError, ValueError):
         return None
 

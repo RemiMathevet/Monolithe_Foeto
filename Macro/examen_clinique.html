@@ -438,7 +438,12 @@ function chipHTML(c){
          (c.id ? ' data-hpo="' + esc(c.id) + '"' : '') + '>' + esc(c.l) + '</button>';
 }
 function chipTrouver(id, hpo){
-  return $("ch_" + id).querySelector('.chip[data-hpo="' + hpo + '"]');
+  var box = $("ch_" + id);
+  if (!box) return null;
+  for (var i = 0; i < box.children.length; i++){
+    if (box.children[i].dataset.hpo === hpo) return box.children[i];
+  }
+  return null;
 }
 /* ajoute (ou active) une chip codée dans l'item — depuis la liste ou la recherche */
 function chipAjouter(id, hpo, label){
@@ -773,6 +778,7 @@ async function ajouterPhoto(k, file){
   if (urls[k]) URL.revokeObjectURL(urls[k]);
   urls[k] = URL.createObjectURL(r.thumb);
   rendreCliches();
+  enregistrer();
   return rec;
 }
 function etageDeCliche(k){
@@ -802,6 +808,7 @@ async function retirer(k){
   if (urls[k]){ URL.revokeObjectURL(urls[k]); delete urls[k]; }
   delete shots[k]; delete libres[k];
   rendreCliches();
+  enregistrer();
   flash("Cliché retiré.");
 }
 

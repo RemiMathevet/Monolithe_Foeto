@@ -22,6 +22,7 @@ base au moment de la generation (bloc_foeto) ; base absente = bloc vide.
 """
 
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -29,7 +30,7 @@ from pathlib import Path
 
 ICI = Path(__file__).parent
 FRAGMENTS = ICI / "grilles"
-DB = Path("/home/mathevet/Bureau/foeto_base/syndromes_foetaux.db")
+DB = Path(os.environ.get("MONOLITHE_FOETO_DB") or "/home/mathevet/Bureau/foeto_base/syndromes_foetaux.db")
 
 
 def bloc_foeto(organe):
@@ -672,20 +673,27 @@ function foetoLabel(id){
   FOETO.sections.forEach(function(s){ s.termes.forEach(function(t){ if (t.id === id) l = t.l; }); });
   return l || (FOETO.formes[id] || [id])[0];
 }
+function foetoBouton(id){
+  var els = $("foeto").querySelectorAll('[data-act="foeto"]');
+  for (var i = 0; i < els.length; i++){
+    if (els[i].dataset.k === id) return els[i];
+  }
+  return null;
+}
 /* ajoute (ou coche) un terme FOETO — depuis la liste ou la recherche */
-function foetoAjouter(id){
+function foetoAjouter(id, muet){
   /* Un terme déjà porté par un signe pose le signe : un seul endroit par constat. */
   var sg = FUSION && SIGNES.filter(function(x){ return x.foeto === id; })[0];
-  if (sg){ E.signes[sg.k] = POS; peindre(); enregistrer(); return; }
+  if (sg){ E.signes[sg.k] = POS; if (!muet){ peindre(); enregistrer(); } return; }
   var vr = FUSION && VARIANTES.filter(function(v){ return v.foeto === id; })[0];
-  if (vr){ E.variantes[vr.k] = true; peindre(); enregistrer(); return; }
-  if (!document.querySelector('#foeto [data-act="foeto"][data-k="' + id + '"]')){
+  if (vr){ E.variantes[vr.k] = true; if (!muet){ peindre(); enregistrer(); } return; }
+  if (!foetoBouton(id)){
     var box = $("foeto").querySelector(".chips");
     if (!box){ $("foeto").innerHTML = '<div class="chips"></div>'; box = $("foeto").querySelector(".chips"); }
     box.insertAdjacentHTML("beforeend", chip("foeto", id, foetoLabel(id)));
   }
   E.foeto[id] = true;
-  peindre(); enregistrer();
+  if (!muet){ peindre(); enregistrer(); }
 }
 function rechercherFoeto(q){
   var sg = $("sgFoeto");
@@ -1377,7 +1385,7 @@ function appliquer(o){
     E.negatifs = {};
   }
   Object.keys(E.foeto).forEach(function(id){
-    if (!document.querySelector('#foeto [data-act="foeto"][data-k="' + id + '"]')) foetoAjouter(id);
+    if (!foetoBouton(id)) foetoAjouter(id, true);
   });
   E.kcl = !!g.kcl; E.stade = g.stade || null; E.cote = g.cote || null;
   E.blocs = Array.isArray(g.blocs) ? g.blocs : [];
@@ -1487,7 +1495,9 @@ $("btnExport").onclick = function(){
   var out = collecter();
   telecharger(new Blob([JSON.stringify(out, null, 1)], {type:"application/json"}),
               dossier + "_" + MODULE + ".json");
-  var n = NEGATIFS.filter(function(x){ return E.negatifs[x.k]; }).length;
+  var n = PRESENCE
+    ? NEGATIFS.filter(etatNegatif).length
+    : NEGATIFS.filter(function(x){ return E.negatifs[x.k]; }).length;
   flash("Grille exportée." + (n < NEGATIFS.length ? " ⚠ " + (NEGATIFS.length - n) + " négatif(s) non vérifié(s)." : ""));
 };
 function relire(o){

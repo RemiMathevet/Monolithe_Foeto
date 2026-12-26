@@ -577,6 +577,15 @@ function jauge(d){
       return '<i class="' + (recus.indexOf(m) >= 0 ? "on" : "") + '"></i>';
     }).join("") + "</span>";
 }
+function libelleChip(v){
+  if (v && typeof v === "object") return v.label != null ? String(v.label) : (v.hpo_id || "");
+  return v == null ? "" : String(v);
+}
+function cheminSur(c){
+  var s = String(c == null ? "" : c).trim();
+  if (!s || /^[a-z][a-z0-9+.-]*:/i.test(s) || /^\/\//.test(s)) return "";
+  return s;
+}
 function lisible(v){
   if (v == null || v === "") return "—";
   if (typeof v === "boolean") return v ? "oui" : "non";
@@ -584,6 +593,7 @@ function lisible(v){
   if (v === "false") return "non";
   if (v === "UNK") return "inconnu";
   if (Array.isArray(v)) return v.length ? v.map(lisible).join(" · ") : "—";
+  if (typeof v === "object" && "label" in v) return libelleChip(v) || "—";
   return String(v);
 }
 
@@ -672,7 +682,7 @@ function rendreEtapes(d){
         var val, z = "—", vide = false;
         if (c.type === "chips"){
           vide = !(c.valeurs && c.valeurs.length);
-          val = vide ? "—" : c.valeurs.join(" · ");
+          val = vide ? "—" : c.valeurs.map(libelleChip).filter(Boolean).join(" · ");
         } else if (c.type === "masse2"){
           vide = c.total == null;
           val = vide ? "—" : "D " + lisible(c.droite) + " / G " + lisible(c.gauche) +
@@ -705,7 +715,7 @@ function rendreEtages(d){
               : i.etat === "normal"  ? '<span class="pastille ok">normal</span>'
               : '<span class="pastille">non renseigné</span>';
         return "<li" + (i.etat ? "" : ' class="gris"') + "><b>" + esc(i.label || i.id) + "</b> " + p +
-          ((i.anomalies && i.anomalies.length) ? " — " + esc(i.anomalies.join(" · ")) : "") +
+          ((i.anomalies && i.anomalies.length) ? " — " + esc(i.anomalies.map(libelleChip).filter(Boolean).join(" · ")) : "") +
           (i.precisions ? " <i>" + esc(i.precisions) + "</i>" : "") + "</li>";
       }).join("") + "</ul>";
   }).join("");
@@ -750,14 +760,14 @@ function rendreArbre(o){
         '</span><span class="v" style="color:var(--alert)">date illisible</span></div>');
     } else if (v && typeof v === "object" && !Array.isArray(v)){
       blocs += "<h3>" + esc(k.replace(/_/g, " ")) + "</h3>" + rendreArbre(v);
-    } else if (Array.isArray(v) && v.length && typeof v[0] === "object"){
-      var cols = Object.keys(v[0]).filter(function(c){ return typeof v[0][c] !== "object"; });
+    } else if (Array.isArray(v) && v.length && v[0] !== null && typeof v[0] === "object"){
+      var cols = Object.keys(v[0]).filter(function(c){ return typeof v[0][c] !== "object" || v[0][c] === null; });
       blocs += "<h3>" + esc(k.replace(/_/g, " ")) + " — " + v.length + "</h3>" +
         '<div class="scroll"><table><thead><tr>' +
         cols.map(function(c){ return "<th>" + esc(c.replace(/_/g, " ")) + "</th>"; }).join("") +
         "</tr></thead><tbody>" + v.map(function(r){
           return "<tr>" + cols.map(function(c){
-            return "<td>" + esc(lisible(r[c])) + "</td>"; }).join("") + "</tr>";
+            return "<td>" + esc(lisible(r && typeof r === "object" ? r[c] : null)) + "</td>"; }).join("") + "</tr>";
         }).join("") + "</tbody></table></div>";
     } else {
       simples.push(tuile(k.replace(/_/g, " "), v));
@@ -1045,11 +1055,13 @@ function panneauTranscriptions(d){
 }
 function panneauCliches(d){
   return '<div class="cliches">' + (d.photos || []).map(function(p){
-    var vig = p.chemin.replace(/([^\/]+)$/, "vignettes/$1");
+    var ch = cheminSur(p.chemin);
+    if (!ch) return "";
+    var vig = ch.replace(/([^\/]+)$/, "vignettes/$1");
     return "<figure>" +
-      '<a href="' + esc(p.chemin) + '" target="_blank" rel="noopener">' +
+      '<a href="' + esc(ch) + '" target="_blank" rel="noopener">' +
       '<img loading="lazy" src="' + esc(vig) + '" alt="' + esc(p.label || p.cle) + '"' +
-      ' onerror="this.onerror=null;this.src=' + js(p.chemin) + '"></a>' +
+      ' onerror="this.onerror=null;this.src=' + js(ch) + '"></a>' +
       "<figcaption>" + esc(p.label || p.cle) +
         '<div class="m">' + esc(p.module) + (p.etape ? " · " + esc(p.etape) : "") +
         (p.largeur ? " · " + esc(p.largeur) + "×" + esc(p.hauteur) : "") + "</div>" +
@@ -1305,7 +1317,7 @@ function ligneHisto(s, nc, courante){
     "</td><td>" + esc(dateCourte(s.exported_at)) + "</td><td>" + esc(dateCourte(s.ingere_at)) +
     "</td><td>" + (nc || 0) + '</td><td class="mono" style="font-size:11px">' + esc(s.archive) +
     '</td><td class="noprint">' + (SERVI && !courante
-      ? '<button class="btn ghost mini" onclick="rendreCourante(' + s.id + ')">Rendre courante</button>' : "") +
+      ? '<button class="btn ghost mini" onclick="rendreCourante(' + Number(s.id) + ')">Rendre courante</button>' : "") +
     "</td></tr>";
 }
 function rendreCourante(id){
@@ -1980,8 +1992,9 @@ function md(texte){
     if (/^\|/.test(l)){ var rows = []; while (i < lignes.length && /^\|/.test(lignes[i])) rows.push(lignes[i++]);
       var cells = rows.filter(function(r){ return !/^\|\s*:?-+/.test(r); })
         .map(function(r){ return r.replace(/^\||\|$/g, "").split("|").map(function(c){ return c.trim(); }); });
-      out.push("<table><thead><tr>" + cells[0].map(function(c){ return "<th>" + inl(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-        cells.slice(1).map(function(r){ return "<tr>" + r.map(function(c){ return "<td>" + inl(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>");
+      if (cells.length)
+        out.push("<table><thead><tr>" + cells[0].map(function(c){ return "<th>" + inl(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+          cells.slice(1).map(function(r){ return "<tr>" + r.map(function(c){ return "<td>" + inl(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>");
       continue; }
     if (/^\s*[-*+]\s+/.test(l) || /^\s*\d+[.)]\s+/.test(l)){
       var ol = /^\s*\d+[.)]\s+/.test(l), items = [];
@@ -2040,7 +2053,7 @@ function vueBiblio(v){
   if (v === "paquet"){
     var src = o.sources || {}, ak = src.akinator || {};
     pan.innerHTML = '<div class="grille" style="margin-bottom:16px">' +
-      tuile("version", "v" + o.version + " · " + esc(o.date)) + tuile("fiches", src.fiches) +
+      tuile("version", "v" + o.version + " · " + (o.date || "—")) + tuile("fiches", src.fiches) +
       tuile("familles", src.familles) + tuile("maladies (Foekinator)", ak.n_diseases) +
       tuile("termes HPO", ak.n_hpo) + tuile("termes FOETO", ak.n_foeto) + "</div>" +
       '<p class="note">syndromes_foetaux.db du ' + esc(src["syndromes_foetaux.db"] || "—") +
@@ -2169,7 +2182,7 @@ function deposerPaquet(files){
   var fd = new FormData(); fd.append("paquet", f, f.name);
   flash("Reprise de " + f.name + "…");
   api("/api/biblio", {method:"POST", body:fd}).then(function(o){
-    flash(o.message); BIBLIO.familles = null; BIBLIO.vue = "paquet"; recharger("biblio");
+    flash(o.message); BIBLIO.familles = null; BIBLIO.syndromes = null; AK_PRET = null; BIBLIO.vue = "paquet"; recharger("biblio");
   }).catch(function(e){ flash("Paquet refusé : " + e.message); });
 }
 $("btnPaquet").onclick = function(){ $("pickPaquet").click(); };
@@ -2456,6 +2469,13 @@ if (/[?&]selftest=1/.test(location.search)){
 
     ONGLET = "dossier";
     chk("échappement HTML",         esc('<b>&"') === "&lt;b&gt;&amp;&quot;");
+    chk("étages : puces codées HPO",
+        rendreEtages({etages:[{id:"t", titre:"Tête", items:[{id:"y", label:"Yeux", etat:"anormal",
+          anomalies:[{label:"Télécanthus", hpo_id:"HP:0000506"}]}]}]}).indexOf("Télécanthus") >= 0 &&
+        rendreEtages({etages:[{id:"t", titre:"Tête", items:[{id:"y", label:"Yeux", etat:"anormal",
+          anomalies:[{label:"Télécanthus", hpo_id:"HP:0000506"}]}]}]}).indexOf("[object Object]") < 0);
+    chk("chemin cliché sûr",        cheminSur("photos/26P0123/a.jpg") === "photos/26P0123/a.jpg" &&
+                                    cheminSur("javascript:alert(1)") === "");
     chk("index vide refusé",        (function(){ try { charger({}, "x"); return false; }
                                                  catch(e){ return true; } })());
     charger(faux, "banc d'essai"); ouvrir("26P0123");

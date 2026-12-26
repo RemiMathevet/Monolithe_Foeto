@@ -480,15 +480,22 @@ function foetoLabel(id){
   FOETO.sections.forEach(function(s){ s.termes.forEach(function(t){ if (t.id === id) l = t.l; }); });
   return l || (FOETO.formes[id] || [id])[0];
 }
+function foetoBouton(id){
+  var els = $("foeto").querySelectorAll('[data-act="foeto"]');
+  for (var i = 0; i < els.length; i++){
+    if (els[i].dataset.k === id) return els[i];
+  }
+  return null;
+}
 /* ajoute (ou coche) un terme FOETO — depuis la liste ou la recherche */
-function foetoAjouter(id){
-  if (!document.querySelector('#foeto [data-act="foeto"][data-k="' + id + '"]')){
+function foetoAjouter(id, muet){
+  if (!foetoBouton(id)){
     var box = $("foeto").querySelector(".chips");
     if (!box){ $("foeto").innerHTML = '<div class="chips"></div>'; box = $("foeto").querySelector(".chips"); }
     box.insertAdjacentHTML("beforeend", chip("foeto", id, foetoLabel(id)));
   }
   E.foeto[id] = true;
-  peindre(); enregistrer();
+  if (!muet){ peindre(); enregistrer(); }
 }
 function rechercherFoeto(q){
   var sg = $("sgFoeto");
@@ -977,7 +984,7 @@ function appliquer(o){
     if (g[c]) E[c] = g[c];
   });
   Object.keys(E.foeto).forEach(function(id){
-    if (!document.querySelector('#foeto [data-act="foeto"][data-k="' + id + '"]')) foetoAjouter(id);
+    if (!foetoBouton(id)) foetoAjouter(id, true);
   });
   E.kcl = !!g.kcl; E.stade = g.stade || null; E.racdef = g.racdef || null;
   if (g.rac) E.rac = { d: g.rac.d != null ? g.rac.d : null, g: g.rac.g != null ? g.rac.g : null };

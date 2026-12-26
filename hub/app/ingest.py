@@ -35,6 +35,7 @@ import binascii
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -80,11 +81,12 @@ def horodatage() -> str:
 
 
 def num(v):
-    """Un nombre, ou None. '' et 'err' ne sont pas des nombres."""
+    """Un nombre fini, ou None. '' et 'err' ne sont pas des nombres."""
     if v is None or isinstance(v, bool) or v == "":
         return None
     try:
-        return float(v)
+        x = float(v)
+        return x if math.isfinite(x) else None
     except (TypeError, ValueError):
         return None
 
@@ -960,7 +962,8 @@ TABLES_INDEX = {
     "administratif":      ["admin_dossier", "admin_grossesses", "admin_chronologie",
                            "admin_coherence"],
     "examen_clinique":    ["examen_clinique", "examen_clinique_items",
-                           "examen_clinique_cliches_libres"],
+                           "examen_clinique_cliches_libres",
+                           "examen_clinique_retention"],
     "biometrie_clinique": ["biometrie_clinique", "biometrie_clinique_mesures"],
     "radio":              ["radio", "radio_chips", "radio_os_longs",
                            "radio_maturation", "radio_hpo"],
@@ -1353,7 +1356,13 @@ def rejouer(cx, racine: Path):
     for t in ("comptes_rendus", "photos", "saisies", "dossiers", "journal"):
         cx.execute(f"DELETE FROM {t}")   # les tables filles suivent en cascade
     cx.commit()
-    fichiers = sorted((racine / "archive").rglob("*.json"))
+    # Ignorer archive/_biblio/ et trier par horodatage de nom de fichier (YYYYMMDD-HHMMSS_)
+    # plutôt que par chemin (qui trierait poste/ avant telephone/ par ordre alphabétique).
+    fichiers = sorted(
+        (f for f in (racine / "archive").rglob("*.json")
+         if "_biblio" not in f.relative_to(racine / "archive").parts),
+        key=lambda f: (f.name, f.as_posix()),
+    )
     n_ok = n_ko = 0
     for f in fichiers:
         rel = f.relative_to(racine).as_posix()

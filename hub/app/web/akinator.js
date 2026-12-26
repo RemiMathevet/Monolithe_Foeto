@@ -374,8 +374,13 @@ const state = {
 };
 
 // akEsc et non esc : une fonction globale esc() écraserait celle de la page du hub,
-// qui échappe aussi les guillemets pour ses attributs onclick.
-function akEsc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+// qui échappe aussi les guillemets pour ses attributs HTML/onclick.
+function akEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+function akJs(v) { return akEsc(JSON.stringify(String(v == null ? '' : v))); }
 
 function setContext(ctx) {
     state.contextFilter = ctx;
@@ -454,8 +459,8 @@ function searchHPO(idx, query) {
         const ctxBadge = r.type === 'foeto' ? '<span class="ctx-badge foeto">FOETO</span>'
             : r.context === 'prenatal' ? '<span class="ctx-badge pre">pre</span>'
             : r.context === 'postnatal' ? '<span class="ctx-badge post">post</span>' : '';
-        dd += '<div class="ak-dropdown-item" onclick="selectHPO('+idx+',\''+r.id+'\',\''+akEsc(r.name).replace(/'/g, "\\'")+'\')">';
-        dd += '<div>'+akEsc(r.name)+ctxBadge+'</div><div class="hpo-id">'+r.id+'</div></div>';
+        dd += '<div class="ak-dropdown-item" onclick="selectHPO('+idx+','+akJs(r.id)+','+akJs(r.name)+')">';
+        dd += '<div>'+akEsc(r.name)+ctxBadge+'</div><div class="hpo-id">'+akEsc(r.id)+'</div></div>';
     });
     dd += '</div>';
     row.insertAdjacentHTML('beforeend', dd);
@@ -528,25 +533,25 @@ function updateRanking() {
         const top = ranking[0];
         html += '<div class="rank-top">';
         html += '<div style="display:flex;justify-content:space-between;align-items:baseline">';
-        html += '<div><a href="/browse/syndromes/'+top.id+'" style="font-size:15px;font-weight:600;color:var(--ak-warning);text-decoration:none" target="_blank">'+akEsc(top.name)+'</a></div>';
+        html += '<div><a href="/browse/syndromes/'+encodeURIComponent(top.id)+'" style="font-size:15px;font-weight:600;color:var(--ak-warning);text-decoration:none" target="_blank" rel="noopener">'+akEsc(top.name)+'</a></div>';
         html += '<div style="font-size:18px;font-weight:700;font-family:var(--ak-mono);color:var(--ak-warning)">'+(top.probability*100).toFixed(1)+'%</div>';
         html += '</div>';
-        html += '<div style="font-size:10px;font-family:var(--ak-mono);color:var(--ak-text3);margin-top:2px">'+top.id;
-        if (top.omim) html += ' · OMIM:'+top.omim;
-        if (top.category) html += ' · '+top.category;
+        html += '<div style="font-size:10px;font-family:var(--ak-mono);color:var(--ak-text3);margin-top:2px">'+akEsc(top.id);
+        if (top.omim) html += ' · OMIM:'+akEsc(top.omim);
+        if (top.category) html += ' · '+akEsc(top.category);
         html += '</div>';
         html += '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:3px">';
         present.forEach(h => {
             const mi = top.matchInfo[h];
             if (!mi) return;
             const label = mi.type === 'hier' ? '~' : '';
-            html += '<span class="obs-tag pos" title="'+(mi.type==='hier'?'match hierarchique':'match direct')+'">'+label+Engine.hpoName(h)+' ('+(mi.pen*100).toFixed(0)+'%)</span>';
+            html += '<span class="obs-tag pos" title="'+(mi.type==='hier'?'match hierarchique':'match direct')+'">'+label+akEsc(Engine.hpoName(h))+' ('+(mi.pen*100).toFixed(0)+'%)</span>';
         });
         absent.forEach(h => {
             const mi = top.matchInfo[h];
             if (!mi || mi.pen < 0.3) return;
             const label = mi.type === 'hier' ? '~' : '';
-            html += '<span class="obs-tag neg" title="'+(mi.type==='hier'?'match hierarchique':'match direct')+'">&not;'+label+Engine.hpoName(h)+' (pen '+(mi.pen*100).toFixed(0)+'%)</span>';
+            html += '<span class="obs-tag neg" title="'+(mi.type==='hier'?'match hierarchique':'match direct')+'">&not;'+label+akEsc(Engine.hpoName(h))+' (pen '+(mi.pen*100).toFixed(0)+'%)</span>';
         });
         html += '</div></div>';
     }
@@ -557,7 +562,7 @@ function updateRanking() {
         const barW = ranking[0].probability > 0 ? Math.min(pct / ranking[0].probability * 100, 100) : 0;
         html += '<div class="rank-item">';
         html += '<div class="rank-num">'+(i+2)+'</div>';
-        html += '<div style="flex:1;min-width:0"><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="/browse/syndromes/'+d.id+'" style="color:var(--ak-text);text-decoration:none" target="_blank">'+akEsc(d.name)+'</a></div>';
+        html += '<div style="flex:1;min-width:0"><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="/browse/syndromes/'+encodeURIComponent(d.id)+'" style="color:var(--ak-text);text-decoration:none" target="_blank" rel="noopener">'+akEsc(d.name)+'</a></div>';
         html += '<div class="rank-bar"><div class="rank-fill" style="width:'+barW+'%;background:'+(pct>10?'var(--ak-accent)':'var(--ak-text3)')+'"></div></div></div>';
         html += '<div style="font-size:12px;font-family:var(--ak-mono);color:'+(pct>10?'var(--ak-accent)':'var(--ak-text3)')+';font-weight:'+(pct>10?'600':'400')+';min-width:46px;text-align:right">'+(pct>=1?pct.toFixed(1):pct.toFixed(2))+'%</div>';
         html += '</div>';
@@ -590,8 +595,8 @@ function renderSuggestions(suggestions) {
         html += '<div class="suggest'+(i===0?' top':'')+'">';
         html += '<div style="flex:1"><div class="suggest-name">'+akEsc(name)+'</div>';
         html += '<div class="suggest-meta">IG='+s.infoGain.toFixed(3)+' bit &middot; P(oui)='+(s.pYes*100).toFixed(0)+'%</div></div>';
-        html += '<button class="suggest-btn yes" onclick="answer(\''+s.hpo+'\',\'present\')">Oui</button>';
-        html += '<button class="suggest-btn no" onclick="answer(\''+s.hpo+'\',\'absent\')">Non</button>';
+        html += '<button class="suggest-btn yes" onclick="answer('+akJs(s.hpo)+',\'present\')">Oui</button>';
+        html += '<button class="suggest-btn no" onclick="answer('+akJs(s.hpo)+',\'absent\')">Non</button>';
         html += '</div>';
     });
 

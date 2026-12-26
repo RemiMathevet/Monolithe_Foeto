@@ -732,6 +732,7 @@ async function ajouterPhoto(k, file){
   if (urls[k]) URL.revokeObjectURL(urls[k]);
   urls[k] = URL.createObjectURL(r.thumb);
   rendreCliches();
+  enregistrer();
   return rec;
 }
 $("pick").addEventListener("change", async function(){
@@ -754,6 +755,7 @@ async function retirer(k, muet){
   delete shots[k]; delete libres[k];
   if (muet) return;
   rendreCliches();
+  enregistrer();
   flash("Cliché retiré.");
 }
 

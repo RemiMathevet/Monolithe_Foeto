@@ -227,10 +227,16 @@
     if (window.relire) await window.relire(o);
     else {
       if (window.vider) window.vider();
-      poser("dossier", o.dossier);
-      poser("operateur", o.operateur);
+      if (o.dossier && el("dossier")) el("dossier").value = o.dossier;
+      if (o.operateur && el("operateur")) el("operateur").value = o.operateur;
+      if (typeof window.majDossier === "function") await window.majDossier();
+      else {
+        poser("dossier", o.dossier);
+        poser("operateur", o.operateur);
+      }
       window.appliquer(o);
       if (window.majTousZ) window.majTousZ();
+      if (typeof window.enregistrer === "function") window.enregistrer();
     }
   }
   /* Nombre de valeurs renseignées dans un document, enveloppe et clichés

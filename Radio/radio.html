@@ -474,7 +474,7 @@ var HPO_MOTS = [
   { m:["arthrogrypose"], code:"HP:0002804", fr:"Arthrogrypose" },
   { m:["pied bot","talipes","varus equin"], code:"HP:0001762", fr:"Pied bot varus équin" },
   { m:["aplasie radiale","absence radius","anomalie radiale"], code:"HP:0002973", fr:"Anomalie radiale" },
-  { m:["agenese sacree"], code:"HP:0002827", fr:"Défaut d'ossification du sacrum" },
+  { m:["agenesie sacree","agenese sacree"], code:"HP:0002827", fr:"Défaut d'ossification du sacrum" },
   { m:["scoliose"], code:"HP:0002650", fr:"Scoliose" },
   { m:["osteosclerose","osteocondensation"], code:"HP:0011001", fr:"Ostéosclérose" },
   { m:["calcification","punctata","ponctuee"], code:"HP:0002645", fr:"Calcifications ponctuées" },
@@ -886,6 +886,17 @@ $("btnExport").onclick = function(){
   var n = OS.filter(function(o){ return out.biometries.os_longs[o.k].moyenne != null; }).length;
   flash(n + " os mesuré(s), " + out.maturation_osseuse.length + " point(s) de maturation exporté(s).");
 };
+async function relire(o){
+  if (o.module && o.module !== MODULE) throw new Error("module « " + o.module + " », attendu « " + MODULE + " »");
+  if (!o.biometries && !o.squelette) throw new Error("ni « squelette » ni « biometries »");
+  if (o.dossier) $("dossier").value = normDossier(o.dossier);
+  if (o.operateur) $("operateur").value = o.operateur;
+  await majDossier();
+  if (!dossier) throw new Error("numéro de dossier absent ou opérateur manquant");
+  appliquer(o);
+  enregistrer();
+  return true;
+}
 $("btnImport").onclick = function(){ $("jsonPick").click(); };
 $("jsonPick").addEventListener("change", function(){
   var f = this.files[0]; this.value = "";
@@ -893,15 +904,7 @@ $("jsonPick").addEventListener("change", function(){
   var fr = new FileReader();
   fr.onload = async function(){
     try {
-      var o = JSON.parse(String(fr.result));
-      if (o.module && o.module !== MODULE) throw new Error("module « " + o.module + " », attendu « " + MODULE + " »");
-      if (!o.biometries && !o.squelette) throw new Error("ni « squelette » ni « biometries »");
-      if (o.dossier) $("dossier").value = normDossier(o.dossier);
-      if (o.operateur) $("operateur").value = o.operateur;
-      await majDossier();
-      if (!dossier) throw new Error("numéro de dossier absent ou opérateur manquant");
-      appliquer(o);
-      enregistrer();
+      await relire(JSON.parse(String(fr.result)));
       flash("Saisie relue.");
     } catch(e){ flash("Relecture impossible : " + e.message); }
   };
